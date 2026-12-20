@@ -9,8 +9,6 @@ public class CompProperties_Leaper : CompProperties
 
     public readonly bool deathOnDown = false;
 
-    private readonly float explodingLeaperChance = 0.2f;
-
     public readonly float explodingLeaperRadius = 2f;
 
     public readonly float leapChance = 0.5f;
@@ -32,5 +30,8 @@ public class CompProperties_Leaper : CompProperties
 
     public float GetLeapChance => Mathf.Clamp01(leapChance);
 
-    public float GetExplodingLeaperChance => Mathf.Clamp01(explodingLeaperChance);
+    public float GetExplodingLeaperChance
+    {
+        get => Mathf.Clamp01(field);
+    } = 0.2f;
 }

@@ -6,4 +6,17 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="Poppi/Poppi.csproj" />
+  <Folder Name="/XML/1.7/Defs/Pawn/">
+    <File Path="../1.7/Defs/Pawn/Damages.xml" />
+    <File Path="../1.7/Defs/Pawn/Poppi.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Resources/">
+    <File Path="../1.7/Defs/Resources/Poppi_Resources.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/Motes/">
+    <File Path="../1.7/Defs/Motes/MoteDefs.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
 </Solution>

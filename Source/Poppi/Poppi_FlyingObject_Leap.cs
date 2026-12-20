@@ -136,7 +136,7 @@ public class Poppi_FlyingObject_Leap : ThingWithComps
                 FleckMaker.ThrowDustPuff(Position, Map, Rand.Range(0.6f, 0.8f));
             }
 
-            if (!(ticksToImpact <= 0))
+            if (ticksToImpact > 0)
             {
                 return;
             }
@@ -152,23 +152,16 @@ public class Poppi_FlyingObject_Leap : ThingWithComps
 
     protected override void DrawAt(Vector3 drawLoc, bool flip = false)
     {
-        if (flyingThing != null)
+        if (flyingThing is Pawn)
         {
-            if (flyingThing is Pawn)
+            if (!DrawPos.ToIntVec3().IsValid)
             {
-                if (!DrawPos.ToIntVec3().IsValid)
-                {
-                    return;
-                }
-
-                if (flyingThing is Pawn thing)
-                {
-                    thing.DrawNowAt(drawLoc, flip);
-                }
+                return;
             }
-            else
+
+            if (flyingThing is Pawn thing)
             {
-                Graphics.DrawMesh(MeshPool.plane10, DrawPos, ExactRotation, flyingThing.def.DrawMatSingle, 0);
+                thing.DrawNowAt(drawLoc, flip);
             }
         }
         else

@@ -38,15 +38,12 @@ public class CompLeaper : ThingComp
             return;
         }
 
-        if (Find.TickManager.TicksGame % 10 == 0)
+        if (Find.TickManager.TicksGame % 10 == 0 && Pawn.Downed && !Pawn.Dead && Props.deathOnDown)
         {
-            if (Pawn.Downed && !Pawn.Dead && Props.deathOnDown)
-            {
-                GenExplosion.DoExplosion(Pawn.Position, Pawn.Map,
-                    Rand.Range(explosionRadius * 0.5f, explosionRadius * 1.5f), RimWorld.DamageDefOf.Burn, Pawn,
-                    Rand.Range(6, 10), 0f);
-                Pawn.Kill(null);
-            }
+            GenExplosion.DoExplosion(Pawn.Position, Pawn.Map,
+                Rand.Range(explosionRadius * 0.5f, explosionRadius * 1.5f), RimWorld.DamageDefOf.Burn, Pawn,
+                Rand.Range(6, 10), 0f);
+            Pawn.Kill(null);
         }
 
         if (!(Find.TickManager.TicksGame % nextLeap == 0 && !Pawn.Downed && !Pawn.Dead))
@@ -101,7 +98,7 @@ public class CompLeaper : ThingComp
             }
 
             Faction faction = null;
-            if (thing?.Faction != null)
+            if (thing.Faction != null)
             {
                 faction = thing.Faction;
             }
@@ -140,18 +137,15 @@ public class CompLeaper : ThingComp
                     }
                 }
 
-                if (pawn != null)
+                if (pawn != null && canHitTargetFrom(Pawn.Position, thing))
                 {
-                    if (canHitTargetFrom(Pawn.Position, thing))
+                    if (!pawn.Downed && !pawn.Dead)
                     {
-                        if (!pawn.Downed && !pawn.Dead)
-                        {
-                            leapAttack(pawn);
-                        }
-
                         leapAttack(pawn);
-                        break;
                     }
+
+                    leapAttack(pawn);
+                    break;
                 }
 
                 using var enumerator = enumerable.GetEnumerator();
